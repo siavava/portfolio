@@ -63,7 +63,7 @@
     "@iconify-json/simple-icons": "^1.2.101",
     "@nuxt/eslint": "1.17.0",
     "@resvg/resvg-js": "^2.6.2",
-    "@stylistic/eslint-plugin": "5.10.0",
+    "@stylistic/eslint-plugin": "6.0.1",
     "@types/d3-force": "^3.0.10",
     "@typescript-eslint/parser": "^8.72.1",
     "@vercel/blob": "^2.8.2",
