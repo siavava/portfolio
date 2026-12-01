@@ -72,7 +72,7 @@
     "eslint-plugin-vue-pug": "1.0.0-alpha.6",
     "markdownlint-cli2": "^0.24.0",
     "pug": "^3.0.3",
-    "purescript": "^0.15.16",
+    "purescript": "^0.15.17",
     "purs-tidy": "^0.11.1",
     "sass": "^1.107.0",
     "satori": "^0.63.2",
