@@ -56,7 +56,6 @@ import Data.Array
 import Data.Array as Array
 import Data.Foldable (foldl, for_)
 import Data.Int (toNumber)
-import Data.Int.Bits (zshr)
 import Data.Maybe (Maybe(..), fromMaybe, isNothing, maybe)
 import Data.Number (abs, infinity, sqrt)
 import Data.Number.Format (toString)
@@ -80,9 +79,12 @@ seededLcg seed = do
   state <- Ref.new seed
   pure do
     s <- Ref.read state
-    let next = (s * 1664525 + 1013904223) `zshr` 0
+    let next = s * 1664525 + 1013904223
     Ref.write next state
-    pure (toNumber next / 4294967296.0)
+
+    -- the uint32 view of the int32 state, as JS `next >>> 0`
+    let unsigned = toNumber next + (if next < 0 then 4294967296.0 else 0.0)
+    pure (unsigned / 4294967296.0)
 
 seed42Walls :: Array Int
 seed42Walls =
